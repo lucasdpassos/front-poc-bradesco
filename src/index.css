@@ -1,0 +1,76 @@
+/* Reset e estilos base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Bradesco Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #F7F7F7;
+  color: #4D4E53;
+  line-height: 1.6;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Variáveis CSS para cores do Bradesco */
+:root {
+  --bradesco-red: #CC092F;
+  --bradesco-red-dark: #99000f;
+  --bradesco-gray: #4D4E53;
+  --bradesco-gray-light: #F7F7F7;
+  --bradesco-gray-medium: #a5aab6;
+  --bradesco-gray-border: #d2d4da;
+  --bradesco-blue: #0e81ed;
+  --bradesco-blue-light: #33aaff;
+  --bradesco-blue-dark: #005da9;
+  --bradesco-white: #fff;
+  --bradesco-black: #000;
+}
+
+/* Estilos para links */
+a {
+  color: var(--bradesco-red);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Estilos para botões */
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Estilos para inputs */
+input, textarea, select {
+  font-family: inherit;
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
