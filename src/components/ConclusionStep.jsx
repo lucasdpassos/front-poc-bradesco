@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
 import { motion } from 'framer-motion';
 import { MessageCircle, User, CheckCircle, Star, Check, Mail, MessageCircle as WhatsApp, Download, Eye, X, AlertCircle } from 'lucide-react';
+import { generateProposalPDF } from '../utils/pdfGenerator';
 
 const PageContainer = styled.div`
   background-color: #F7F7F7;
@@ -313,6 +314,7 @@ const FloatingButton = styled(motion.button)`
 
 const ConclusionStep = ({ saleData, onClose, onRestart }) => {
   const [timeLeft, setTimeLeft] = useState(14 * 60 + 52); // 14:52 em segundos
+  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -344,9 +346,21 @@ const ConclusionStep = ({ saleData, onClose, onRestart }) => {
     // Implementar envio por WhatsApp
   };
 
-  const handleDownload = () => {
-    console.log('Baixando proposta...');
-    // Implementar download da proposta
+  const handleDownload = async () => {
+    try {
+      setIsGeneratingPDF(true);
+      console.log('Gerando PDF da proposta...');
+      
+      // Gerar e baixar o PDF
+      await generateProposalPDF(saleData);
+      
+      console.log('PDF gerado com sucesso!');
+    } catch (error) {
+      console.error('Erro ao gerar PDF:', error);
+      alert('Erro ao gerar PDF. Tente novamente.');
+    } finally {
+      setIsGeneratingPDF(false);
+    }
   };
 
   const handleVerifyPayment = () => {
@@ -435,9 +449,13 @@ const ConclusionStep = ({ saleData, onClose, onRestart }) => {
             </ButtonRow>
             
             <ButtonRow>
-              <ActionButton className="secondary" onClick={handleDownload}>
+              <ActionButton 
+                className="secondary" 
+                onClick={handleDownload}
+                disabled={isGeneratingPDF}
+              >
                 <Download size={18} />
-                Baixar Proposta
+                {isGeneratingPDF ? 'Gerando PDF...' : 'Baixar Proposta'}
               </ActionButton>
               <ActionButton className="secondary" onClick={handleVerifyPayment}>
                 <Eye size={18} />
